@@ -1,1 +1,1 @@
-window.PQV_CFG={NAME:"PQVAULT",TICKER:"PQV",CA:"",CHAIN:"solana",PAD:"pump.fun",X:"",BUY:"",CHART:"",GITHUB:"",API:""};
+window.PQV_CFG={NAME:"PQVAULT",TICKER:"PQV",CA:"AuNji4EL1iF8usZxHm36JShQkcEmPYfdrQqYKYSCpump",CHAIN:"solana",PAD:"pump.fun",X:"https://x.com/usepqvault",BUY:"",CHART:"",GITHUB:"https://github.com/a05cramer-ctrl/pqvault",API:""};
