@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["iad1"],
+  "functions": {
+    "api/*.js": { "maxDuration": 15 },
+    "api/job/*.js": { "maxDuration": 10 }
+  }
+}

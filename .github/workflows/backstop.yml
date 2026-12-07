@@ -1,0 +1,32 @@
+# Backstop while the PC sleeps: every 10 minutes one worker pass WITHOUT the grind and without
+# the fee wallet's key: confirm vault fundings, verify payments, Core-check + submit signed spends
+# (pqb's linked VerifyScript, pinned commit), track them to "mined". The grind and the $PQV burn
+# only run on the PC.
+name: backstop
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch: {}
+concurrency: { group: backstop, cancel-in-progress: false }
+jobs:
+  pass:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: pqb (pinned) for Bitcoin Core's VerifyScript
+        run: |
+          git clone -q https://github.com/fireblocks-labs/pqb /tmp/pqb && git -C /tmp/pqb checkout -q e99da3d
+          python -m pip install -q -e /tmp/pqb/pqb
+      - run: npm ci --no-audit --no-fund
+        working-directory: worker
+      - run: node worker.js --once
+        working-directory: worker
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          FEE_WALLET_PUBKEY: ${{ vars.FEE_WALLET_PUBKEY }}
+          VERIFY_CMD: python -I ../grind/pqv_grind.py verify --tx {tx} --spk {spk} --amount {amount}

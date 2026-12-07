@@ -1,0 +1,26 @@
+{
+  "name": "pqvault-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "description": "PQVAULT browser module: PQB vault creation, encrypted backup, deposit (address + sweep, or wallet PSBT), spend bundle export and final signing. The seed never leaves the browser.",
+  "main": "dist-node/src/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build.mjs",
+    "test": "npm run build && node --test dist-node/test/*.test.js"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@pqb/core": "file:../vendor/pqb-core",
+    "@scure/btc-signer": "2.4.1",
+    "@solana/web3.js": "^1.98.4",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "26.5.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

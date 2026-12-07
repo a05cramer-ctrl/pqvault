@@ -1,0 +1,23 @@
+{
+  "name": "pqvault-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "description": "PQVAULT worker (runs on the owner's PC): confirms vault funding, verifies Solana payments, drives the GPU grind (pqb fleet in WSL), checks finished spends with Bitcoin Core's VerifyScript, submits them to MARA Slipstream, and buys + burns $PQV.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
+    "@pqb/core": "file:../vendor/pqb-core",
+    "@pump-fun/pump-sdk": "4.3.1",
+    "@solana/spl-token": "0.4.14",
+    "@solana/web3.js": "1.98.4",
+    "bn.js": "5.2.2",
+    "bs58": "6.0.0"
+  },
+  "scripts": {
+    "start": "node worker.js",
+    "once": "node worker.js --once",
+    "crank": "node crank.js"
+  }
+}

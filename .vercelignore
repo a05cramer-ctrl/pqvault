@@ -1,0 +1,10 @@
+SECRETS
+work
+logs
+worker
+web
+grind
+vendor
+test
+.github
+*.ps1

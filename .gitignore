@@ -1,0 +1,12 @@
+SECRETS/
+work/
+logs/
+node_modules/
+web/node_modules/
+web/dist-node/
+worker/node_modules/
+vendor/pqb-core/node_modules/
+.vercel
+__pycache__/
+*.pyc
+worker/run-hidden.vbs
